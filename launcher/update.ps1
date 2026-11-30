@@ -16,7 +16,7 @@ param(
     [Parameter(Mandatory = $true)][string]$ExePath,
     [string]$Repo = 'fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft',
     [string]$AssetName = 'AviaClient-win32-x64.zip',
-    [int]$TimeoutSec = 60,
+    [int]$TimeoutSec = 15,
     [int]$DownloadTimeoutSec = 600,
     [switch]$Check
 )
@@ -148,7 +148,14 @@ try {
 
     # Everything except the executable first, the executable last: if a file
     # refuses to be replaced, the launcher still starts a consistent old build.
+    # LICENSE is kept as-is: when the client is unpacked inside the config
+    # repository, that file is the repository's own AGPL text, not the build's.
+    $keepLocal = @('LICENSE')
     foreach ($item in Get-ChildItem -LiteralPath $releaseDir -Force) {
+        if (-not $item.PSIsContainer -and $keepLocal -contains $item.Name) {
+            Write-Info "keeping local $($item.Name)"
+            continue
+        }
         if (-not $item.PSIsContainer -and $item.Name -ieq 'aviaclient-desktop.exe') { continue }
         $target = Join-Path $appDir $item.Name
         if ($item.PSIsContainer) {
