@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https: data:;">
+<title>Участники</title>
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Segoe UI", -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  #card {
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(15, 16, 20, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #card[hidden] { display: none; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    min-width: 0;
+  }
+
+  .avatar {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    background: #4b4f5a;
+  }
+
+  .name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, 0.95);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  }
+
+  .icons {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .icons svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.82);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icons svg.muted { stroke: #ff7b72; }
+  .icons svg.screen { stroke: #7ee787; }
+
+  .more {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding-left: 44px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+</style>
+</head>
+<body>
+<div id="card" hidden></div>
+<script>
+  "use strict";
+
+  var card = document.getElementById("card");
+
+  var ICONS = {
+    micOff:
+      '<svg viewBox="0 0 24 24" class="muted" aria-hidden="true">' +
+      '<line x1="2" x2="22" y1="2" y2="22"/>' +
+      '<path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/>' +
+      '<path d="M5 10v2a7 7 0 0 0 12 5"/>' +
+      '<path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/>' +
+      '<path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>' +
+      '<line x1="12" x2="12" y1="19" y2="22"/>' +
+      '</svg>',
+    deafened:
+      '<svg viewBox="0 0 24 24" class="muted" aria-hidden="true">' +
+      '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>' +
+      '<line x1="2" x2="22" y1="2" y2="22"/>' +
+      '</svg>',
+    screen:
+      '<svg viewBox="0 0 24 24" class="screen" aria-hidden="true">' +
+      '<rect width="20" height="14" x="2" y="3" rx="2"/>' +
+      '<line x1="8" x2="16" y1="21" y2="21"/>' +
+      '<line x1="12" x2="12" y1="17" y2="21"/>' +
+      '<polyline points="9 10 12 7 15 10"/>' +
+      '<line x1="12" x2="12" y1="7" y2="13"/>' +
+      '</svg>',
+    camera:
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/>' +
+      '<rect x="2" y="6" width="14" height="12" rx="2"/>' +
+      '</svg>',
+  };
+
+  var COLORS = ["#5b6ee1", "#a05bd6", "#d65b8f", "#d68b5b", "#4f9b5a", "#3f9d98"];
+
+  function colorOf(id) {
+    var hash = 0;
+    var text = String(id || "?");
+    for (var i = 0; i < text.length; i += 1) {
+      hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+    }
+    return COLORS[hash % COLORS.length];
+  }
+
+  function initials(user) {
+    var node = document.createElement("div");
+    node.className = "avatar";
+    node.style.background = colorOf(user.id);
+    var name = String(user.name || "?").trim();
+    node.textContent = (name.charAt(0) || "?").toUpperCase();
+    return node;
+  }
+
+  function avatar(user) {
+    if (!user.avatar) return initials(user);
+    var image = document.createElement("img");
+    image.className = "avatar";
+    image.alt = "";
+    image.src = user.avatar;
+    image.addEventListener(
+      "error",
+      function () {
+        image.replaceWith(initials(user));
+      },
+      { once: true },
+    );
+    return image;
+  }
+
+  function statusIcons(user) {
+    var node = document.createElement("div");
+    node.className = "icons";
+    if (user.deaf) node.insertAdjacentHTML("beforeend", ICONS.deafened);
+    else if (user.mute) node.insertAdjacentHTML("beforeend", ICONS.micOff);
+    if (user.screen) node.insertAdjacentHTML("beforeend", ICONS.screen);
+    if (user.cam) node.insertAdjacentHTML("beforeend", ICONS.camera);
+    return node;
+  }
+
+  function row(user) {
+    var node = document.createElement("div");
+    node.className = "row";
+    node.appendChild(avatar(user));
+
+    var name = document.createElement("div");
+    name.className = "name";
+    name.textContent = String(user.name || "Участник");
+    name.title = name.textContent;
+    node.appendChild(name);
+
+    node.appendChild(statusIcons(user));
+    return node;
+  }
+
+  function render(payload) {
+    var users = (payload && payload.users) || [];
+    card.textContent = "";
+    if (!users.length) {
+      card.hidden = true;
+      return;
+    }
+
+    for (var i = 0; i < users.length; i += 1) card.appendChild(row(users[i]));
+
+    if (payload.extra > 0) {
+      var more = document.createElement("div");
+      more.className = "more";
+      more.textContent = "и ещё " + payload.extra;
+      card.appendChild(more);
+    }
+
+    card.hidden = false;
+  }
+
+  if (window.overlayApi && typeof window.overlayApi.onState === "function") {
+    window.overlayApi.onState(render);
+  }
+</script>
+</body>
+</html>

@@ -12,6 +12,9 @@
 //   * installs our Russian whatsnewbackend.json (scripts/data/...);
 //   * points the in-app update check and account switching at our repository
 //     and server instead of upstream;
+//   * installs the voice-channel overlay: a small controller appended to the
+//     main process, a `native.overlayPush` bridge in the preload, and the
+//     overlay page with its own preload (scripts/overlay/);
 //   * drops the per-file asar integrity blocks of changed files and disables
 //     the EnableEmbeddedAsarIntegrityValidation fuse in the executable, which
 //     is required for a repacked asar to start at all.
@@ -31,6 +34,16 @@ const WHATSNEW_FILE = path.join(ROOT, 'scripts', 'data', 'whatsnewbackend.ru.jso
 
 const MARKER = '.vite/build/l10n-ru.json';
 const WHATSNEW = '.vite/build/whatsnewbackend.json';
+
+const MAIN = '.vite/build/main.js';
+const PRELOAD = '.vite/build/preload.js';
+const OVERLAY_HTML = '.vite/build/overlay.html';
+const OVERLAY_PRELOAD = '.vite/build/overlay-preload.js';
+const OVERLAY_DIR = path.join(ROOT, 'scripts', 'overlay');
+const OVERLAY_MARKER = 'AVIA_OVERLAY_PATCH';
+const PRELOAD_ANCHOR = 'isWayland:()=>e.ipcRenderer.invoke("getIsWayland")});';
+const PRELOAD_WITH =
+	'isWayland:()=>e.ipcRenderer.invoke("getIsWayland"),overlayPush:n=>e.ipcRenderer.send("avia-overlay:state",n)});';
 const FUSE_SENTINEL = Buffer.from('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX', 'ascii');
 const FUSE_ASAR_INTEGRITY = 4;
 
@@ -267,6 +280,56 @@ function flipFuse(exePath) {
 	return true;
 }
 
+function installOverlay(files, changed) {
+	const problems = [];
+
+	const mainData = files.get(MAIN);
+	if (!mainData) throw new Error(`${MAIN}: not found in asar`);
+	let main = mainData.toString('utf8');
+	if (!main.includes(OVERLAY_MARKER)) {
+		const controller = fs.readFileSync(path.join(OVERLAY_DIR, 'main-append.js'), 'utf8');
+		main += `\n/* ${OVERLAY_MARKER} */\n${controller}`;
+		files.set(MAIN, Buffer.from(main, 'utf8'));
+		changed.add(MAIN);
+	}
+
+	const preloadData = files.get(PRELOAD);
+	if (!preloadData) throw new Error(`${PRELOAD}: not found in asar`);
+	let preload = preloadData.toString('utf8');
+	if (!preload.includes('overlayPush')) {
+		if (!preload.includes(PRELOAD_ANCHOR)) {
+			problems.push(`${PRELOAD}: overlay bridge anchor not found`);
+		} else {
+			preload = preload.replace(PRELOAD_ANCHOR, PRELOAD_WITH);
+			files.set(PRELOAD, Buffer.from(preload, 'utf8'));
+			changed.add(PRELOAD);
+		}
+	}
+
+	for (const [rel, file] of [
+		[OVERLAY_HTML, 'overlay.html'],
+		[OVERLAY_PRELOAD, 'overlay-preload.js'],
+	]) {
+		const data = fs.readFileSync(path.join(OVERLAY_DIR, file));
+		const current = files.get(rel);
+		if (!current || !current.equals(data)) {
+			files.set(rel, data);
+			changed.add(rel);
+		}
+	}
+
+	for (const rel of changed) {
+		if (!rel.endsWith('.js')) continue;
+		try {
+			new Function(files.get(rel).toString('utf8'));
+		} catch (error) {
+			problems.push(`${rel}: syntax check failed: ${error.message}`);
+		}
+	}
+
+	return problems;
+}
+
 function verify(file, map, hash) {
 	const { header, files } = readAsar(file);
 	const problems = [];
@@ -312,6 +375,22 @@ function verify(file, map, hash) {
 		}
 	}
 
+	const main = files.get(MAIN);
+	if (!main) problems.push(`${MAIN}: missing`);
+	else if (!main.toString('utf8').includes(OVERLAY_MARKER)) {
+		problems.push(`${MAIN}: overlay controller missing`);
+	}
+
+	const preload = files.get(PRELOAD);
+	if (!preload) problems.push(`${PRELOAD}: missing`);
+	else if (!preload.toString('utf8').includes('avia-overlay:state')) {
+		problems.push(`${PRELOAD}: overlay bridge missing`);
+	}
+
+	for (const rel of [OVERLAY_HTML, OVERLAY_PRELOAD]) {
+		if (!files.get(rel)) problems.push(`${rel}: missing`);
+	}
+
 	if (problems.length) {
 		console.error('verification failed:');
 		for (const problem of problems) console.error(`  - ${problem}`);
@@ -319,7 +398,7 @@ function verify(file, map, hash) {
 		return false;
 	}
 
-	console.log(`verified: ${Object.keys(map.files).length + 2} patched entries, marker ${hash}`);
+	console.log(`verified: ${Object.keys(map.files).length + 6} patched entries, marker ${hash}`);
 	return true;
 }
 
@@ -350,51 +429,72 @@ function main() {
 	}
 
 	const upToDate = marker && marker.patchHash === hash && !args.force;
-	if (upToDate) {
-		console.log(`already patched: ${map.version} (${hash}), nothing to do`);
-	} else {
-		const { problems, changed, replaced } = applyMap(files, map);
+	const changed = new Set();
+	let replaced = 0;
+	let integrityRemoved = 0;
 
-		if (problems.length) {
+	if (upToDate) {
+		console.log(`already localised: ${map.version} (${hash}), checking the overlay`);
+	} else {
+		const result = applyMap(files, map);
+
+		if (result.problems.length) {
 			console.error('cannot patch:');
-			for (const problem of problems) console.error(`  - ${problem}`);
+			for (const problem of result.problems) console.error(`  - ${problem}`);
 			process.exitCode = 1;
 			return;
 		}
 
+		for (const rel of result.changed) changed.add(rel);
+		replaced = result.replaced;
+
 		if (installWhatsnew(files)) changed.add(WHATSNEW);
+	}
+
+	const overlayProblems = installOverlay(files, changed);
+	if (overlayProblems.length) {
+		console.error('cannot install the overlay:');
+		for (const problem of overlayProblems) console.error(`  - ${problem}`);
+		process.exitCode = 1;
+		return;
+	}
+
+	if (!upToDate || changed.size) {
+		if (!upToDate) {
+			ensureEntry(header, MARKER);
+			files.set(
+				MARKER,
+				Buffer.from(
+					`${JSON.stringify(
+						{
+							patch: 'l10n-ru',
+							version: map.version,
+							patchHash: hash,
+							files: [...changed].sort(),
+							generated: new Date().toISOString(),
+						},
+						null,
+						1,
+					)}\n`,
+					'utf8',
+				),
+			);
+			changed.add(MARKER);
+		}
 
 		for (const rel of changed) ensureEntry(header, rel);
-		const integrityRemoved = disableAsarIntegrity(header, changed);
-
-		ensureEntry(header, MARKER);
-		files.set(
-			MARKER,
-			Buffer.from(
-				`${JSON.stringify(
-					{
-						patch: 'l10n-ru',
-						version: map.version,
-						patchHash: hash,
-						files: [...changed].sort(),
-						generated: new Date().toISOString(),
-					},
-					null,
-					1,
-				)}\n`,
-				'utf8',
-			),
-		);
+		integrityRemoved = disableAsarIntegrity(header, changed);
 
 		if (changed.size) {
 			const tmp = `${asarPath}.tmp`;
 			fs.writeFileSync(tmp, packAsar(header, files));
 			fs.renameSync(tmp, asarPath);
+			console.log(
+				`patched ${asarPath}: ${changed.size} file(s), ${replaced} replacement(s), ${integrityRemoved} integrity block(s) removed`,
+			);
 		}
-
-		console.log(
-			`patched ${asarPath}: ${changed.size} file(s), ${replaced} replacement(s), ${integrityRemoved} integrity block(s) removed`,
-		);
+	} else {
+		console.log('overlay already installed, nothing to do');
 	}
 
 	if (!args.noFuse) flipFuse(exePath);
