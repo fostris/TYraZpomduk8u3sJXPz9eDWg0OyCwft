@@ -1,0 +1,137 @@
+{
+	"remote": [
+		{
+			"name": "CopyFileContents",
+			"url": "https://codeberg.org/0simp/AviaPlugins/raw/branch/main/CopyFileContents.js",
+			"enabled": true
+		}
+	],
+	"local": [
+		{
+			"id": "local_1795829992600_zyc4gaoa2mh",
+			"name": "CopyFileContents",
+			"enabled": true,
+			"file": "plugins/copyfilecontents.js"
+		},
+		{
+			"id": "local_1795831394129_lryj6huy4k",
+			"name": "NoSmoothScroll",
+			"enabled": true,
+			"file": "plugins/nosmoothscroll.js"
+		},
+		{
+			"id": "local_1795831398463_044facqtr3s4",
+			"name": "ColouredText",
+			"enabled": true,
+			"file": "plugins/colouredtext.js"
+		},
+		{
+			"id": "local_1795831398981_6dwgaxmw5wf",
+			"name": "Favorite Status's",
+			"enabled": true,
+			"file": "plugins/favorite-statuss.js"
+		},
+		{
+			"id": "local_1795831399902_idqopkzl2j",
+			"name": "Echo",
+			"enabled": true,
+			"file": "plugins/echo.js"
+		},
+		{
+			"id": "local_1795831400766_30o7qqh59ny",
+			"name": "File Syntaxer",
+			"enabled": true,
+			"file": "plugins/file-syntaxer.js"
+		},
+		{
+			"id": "local_1795831401106_6saljgzjaya",
+			"name": "NoAnnoyingToolTips",
+			"enabled": true,
+			"file": "plugins/noannoyingtooltips.js"
+		},
+		{
+			"id": "local_1795831401692_mzv1trc4eh",
+			"name": "TimezoneV2",
+			"enabled": true,
+			"file": "plugins/timezonev2.js"
+		},
+		{
+			"id": "local_1795831402208_pk8psyrgogb",
+			"name": "NotificationPings",
+			"enabled": true,
+			"file": "plugins/notificationpings.js"
+		},
+		{
+			"id": "local_1795831402699_nakeezqmmw7",
+			"name": "HideImageLinks",
+			"enabled": true,
+			"file": "plugins/hideimagelinks.js"
+		},
+		{
+			"id": "local_1795831403090_cuk13tvdj6m",
+			"name": "StoatDupeFix",
+			"enabled": true,
+			"file": "plugins/stoatdupefix.js"
+		},
+		{
+			"id": "local_1795831403510_4nd7o7uumn7",
+			"name": "ChunkyMembers",
+			"enabled": false,
+			"file": "plugins/chunkymembers.js"
+		},
+		{
+			"id": "local_1795831403979_n5ko7ldxxk",
+			"name": "CopyAttachmentLink",
+			"enabled": true,
+			"file": "plugins/copyattachmentlink.js"
+		},
+		{
+			"id": "local_1795831404321_medamzbo7v",
+			"name": "CustomHomeButton",
+			"enabled": false,
+			"file": "plugins/customhomebutton.js"
+		},
+		{
+			"id": "local_1795831406771_pugilsfkp3",
+			"name": "Unsent Messages Toolbar",
+			"enabled": true,
+			"file": "plugins/unsent-messages-toolbar.js"
+		},
+		{
+			"id": "local_1795831407607_t2p84ivkups",
+			"name": "BetterDownloadButton",
+			"enabled": true,
+			"file": "plugins/betterdownloadbutton.js"
+		},
+		{
+			"id": "local_1795831408142_p453pf2koyo",
+			"name": "CharacterCounter",
+			"enabled": true,
+			"file": "plugins/charactercounter.js"
+		},
+		{
+			"id": "local_1795831408652_tcrzgxx4jw8",
+			"name": "Timestamps",
+			"enabled": true,
+			"file": "plugins/timestamps.js"
+		},
+		{
+			"id": "local_1795831409094_ij2dxf2oyc8",
+			"name": "BetterImageViewer",
+			"enabled": true,
+			"file": "plugins/betterimageviewer.js"
+		},
+		{
+			"id": "local_1795831411640_y1n38jekbo",
+			"name": "Better Statuses",
+			"enabled": true,
+			"file": "plugins/better-statuses.js"
+		},
+		{
+			"id": "local_1795833700683_0.050643425050681756",
+			"name": "avia-plugin-call-timer",
+			"enabled": true,
+			"file": "plugins/avia-plugin-call-timer.js"
+		}
+	]
+}

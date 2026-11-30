@@ -1,0 +1,17 @@
+/*
+@name Background Image
+@author Amelia#2716
+@version 1.2
+@description Applies a background image
+*/
+
+body {
+  --custom-background-image: url("PUT_URL_HERE");
+}
+
+main,
+.app_body:not(:has(main)) > div > div:last-child {
+    background-image: var(--custom-background-image);
+    background-size: cover;
+    background-position-x: -2vw;
+}

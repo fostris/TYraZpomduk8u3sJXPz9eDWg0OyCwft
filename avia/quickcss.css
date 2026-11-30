@@ -1,0 +1,162 @@
+/*
+  Discord-like QuickCSS for Stoat / Avia Client
+  ---------------------------------------------------------------
+  Paste into: Avia Client -> QuickCSS -> enable -> Reload.
+  Disable the theme to get the normal Stoat colours back.
+
+  Stoat writes its palette as inline CSS variables on <body>, so
+  every override below needs !important.
+*/
+
+body {
+  /* ---- accent ---------------------------------------------------- */
+  --md-sys-color-primary: #5865f2 !important;
+  --md-sys-color-on-primary: #ffffff !important;
+  --md-sys-color-primary-container: #404249 !important;
+  --md-sys-color-on-primary-container: #ffffff !important;
+  --md-sys-color-inverse-primary: #4752c4 !important;
+
+  /* ---- secondary / tertiary ------------------------------------- */
+  --md-sys-color-secondary: #4e5058 !important;
+  --md-sys-color-on-secondary: #ffffff !important;
+  --md-sys-color-secondary-container: #2b2d31 !important;
+  --md-sys-color-on-secondary-container: #dbdee1 !important;
+  --md-sys-color-on-secondary-fixed-variant: #b5bac1 !important;
+  --md-sys-color-tertiary: #eb459e !important;
+  --md-sys-color-on-tertiary: #ffffff !important;
+  --md-sys-color-tertiary-container: #5c2a47 !important;
+  --md-sys-color-on-tertiary-container: #ffd9ec !important;
+
+  /* ---- errors ---------------------------------------------------- */
+  --md-sys-color-error: #da373c !important;
+  --md-sys-color-on-error: #ffffff !important;
+  --md-sys-color-error-container: #a12830 !important;
+  --md-sys-color-on-error-container: #ffffff !important;
+
+  /* ---- base surfaces -------------------------------------------- */
+  --md-sys-color-background: #1e1f22 !important;
+  --md-sys-color-on-background: #dbdee1 !important;
+  --md-sys-color-surface: #313338 !important;
+  --md-sys-color-on-surface: #dbdee1 !important;
+  --md-sys-color-on-surface-container: #dbdee1 !important;
+  --md-sys-color-surface-variant: #2b2d31 !important;
+  --md-sys-color-on-surface-variant: #949ba4 !important;
+  --md-sys-color-surface-dim: #1e1f22 !important;
+  --md-sys-color-surface-bright: #3f4147 !important;
+
+  /*
+    Stoat puts the chat itself on "lowest", the channel sidebar on
+    "low" and the area behind the panels on body/#root:
+      chat      #313338
+      sidebar   #2b2d31
+      rail/edge #1e1f22
+  */
+  --md-sys-color-surface-container-lowest: #313338 !important;
+  --md-sys-color-surface-container-low: #2b2d31 !important;
+  --md-sys-color-surface-container: #232428 !important;
+  --md-sys-color-surface-container-high: #2b2d31 !important;
+  --md-sys-color-surface-container-highest: #383a40 !important;
+
+  /* ---- lines / shadows ------------------------------------------ */
+  --md-sys-color-outline: #3f4147 !important;
+  --md-sys-color-outline-variant: #3f4147 !important;
+  --md-sys-color-shadow: #000000 !important;
+  --md-sys-color-scrim: #000000 !important;
+  --md-sys-color-inverse-surface: #f2f3f5 !important;
+  --md-sys-color-inverse-on-surface: #313338 !important;
+
+  /* ---- presence dots -------------------------------------------- */
+  --brand-presence-online: #23a55a !important;
+  --brand-presence-idle: #f0b232 !important;
+  --brand-presence-busy: #f23f43 !important;
+  --brand-presence-invisible: #80848e !important;
+
+  /* ---- typography & shape --------------------------------------- */
+  --fonts-primary: "gg sans", "Noto Sans", "Segoe UI", "Inter", sans-serif !important;
+  --fonts-monospace: "Consolas", "JetBrains Mono", monospace !important;
+  --borderRadius-xs: 3px !important;
+  --borderRadius-sm: 4px !important;
+  --borderRadius-md: 8px !important;
+  --borderRadius-lg: 8px !important;
+  --borderRadius-xl: 8px !important;
+  --borderRadius-full: 9999px !important;
+
+  /* ---- mdui components (must stay "R, G, B") -------------------- */
+  --mdui-color-primary: 88, 101, 242 !important;
+  --mdui-color-on-primary: 255, 255, 255 !important;
+  --mdui-color-primary-container: 64, 66, 73 !important;
+  --mdui-color-on-primary-container: 255, 255, 255 !important;
+  --mdui-color-inverse-primary: 71, 82, 196 !important;
+
+  --mdui-color-secondary: 78, 80, 88 !important;
+  --mdui-color-on-secondary: 255, 255, 255 !important;
+  --mdui-color-secondary-container: 43, 45, 49 !important;
+  --mdui-color-on-secondary-container: 219, 222, 225 !important;
+  --mdui-color-tertiary: 235, 69, 158 !important;
+  --mdui-color-on-tertiary: 255, 255, 255 !important;
+  --mdui-color-tertiary-container: 92, 42, 71 !important;
+  --mdui-color-on-tertiary-container: 255, 217, 236 !important;
+
+  --mdui-color-error: 218, 55, 60 !important;
+  --mdui-color-on-error: 255, 255, 255 !important;
+  --mdui-color-error-container: 161, 40, 48 !important;
+  --mdui-color-on-error-container: 255, 255, 255 !important;
+
+  --mdui-color-background: 30, 31, 34 !important;
+  --mdui-color-on-background: 219, 222, 225 !important;
+  --mdui-color-surface: 49, 51, 56 !important;
+  --mdui-color-on-surface: 219, 222, 225 !important;
+  --mdui-color-surface-variant: 43, 45, 49 !important;
+  --mdui-color-on-surface-variant: 148, 155, 164 !important;
+  --mdui-color-surface-dim: 30, 31, 34 !important;
+  --mdui-color-surface-bright: 63, 65, 71 !important;
+
+  --mdui-color-surface-container-lowest: 49, 51, 56 !important;
+  --mdui-color-surface-container-low: 43, 45, 49 !important;
+  --mdui-color-surface-container: 35, 36, 40 !important;
+  --mdui-color-surface-container-high: 43, 45, 49 !important;
+  --mdui-color-surface-container-highest: 56, 58, 64 !important;
+
+  --mdui-color-outline: 63, 65, 71 !important;
+  --mdui-color-outline-variant: 63, 65, 71 !important;
+  --mdui-color-inverse-surface: 242, 243, 245 !important;
+  --mdui-color-inverse-on-surface: 49, 51, 56 !important;
+  --mdui-color-shadow: 0, 0, 0 !important;
+  --mdui-color-scrim: 0, 0, 0 !important;
+  --mdui-color-surface-tint-color: 88, 101, 242 !important;
+}
+
+/* Stoat hardcodes the outer background to #191919. */
+body,
+#root {
+  background: #1e1f22 !important;
+}
+
+/*
+  Stoat rounds the main panels with a hardcoded 30px.
+  These two generated classes are build-specific: if a client update
+  changes the hashes, the corners simply go back to 30px.
+*/
+.fOZDCi {
+  border-start-start-radius: 8px !important;
+}
+.fNrtlY {
+  border-end-start-radius: 8px !important;
+}
+
+/* Discord-style thin scrollbars (where the browser scrollbar is used). */
+* {
+  scrollbar-color: #1a1b1e #2b2d31;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1b1e;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+

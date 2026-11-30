@@ -1,0 +1,18 @@
+{
+	"firstLaunch": false,
+	"customFrame": false,
+	"customFrameNativeMenu": false,
+	"minimiseToTray": true,
+	"disableTrayClick": false,
+	"startMinimisedToTray": false,
+	"spellchecker": true,
+	"hardwareAcceleration": true,
+	"discordRpc": true,
+	"windowState": {
+		"x": -8,
+		"y": -8,
+		"width": 1936,
+		"height": 1056,
+		"isMaximised": true
+	}
+}

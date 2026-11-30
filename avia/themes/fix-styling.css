@@ -1,0 +1,53 @@
+/*
+@name Fix Styling
+@author Amelia#2716
+@version 1.3
+@description Even out the styles on the main area
+*/
+
+main > div:nth-child(2),
+main > div:has(div.FriendsList) {
+    border-radius: 15px;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+main > div:has(div.FriendsList) {
+    display: flex;
+    flex-direction: row;
+    padding-left: 10px !important;
+}
+main > div:has(div.FriendsList) > mdui-navigation-rail {
+    display: contents;
+}
+main div.FriendsList {
+    min-width: -webkit-fill-available;
+}
+
+/* Home Buttons */
+.app_body:not(:has(main))
+    > div
+    > div:last-child
+    > div
+    a {
+    min-height: 100px;
+}
+
+/* Fix bio overflow */
+#floating div:has(> span + span > p) {
+    aspect-ratio: unset;
+}
+
+/* Fix width of file embeds with text */
+.app_body
+    .group
+    > div:not(.Toolbar)
+    > div:nth-child(2)
+    > div:nth-child(2)
+    > div
+    > div:has(pre > code:not([key])) {
+    max-height: 30vh;
+    width: unset !important;
+    aspect-ratio: unset !important;
+}

@@ -1,0 +1,14 @@
+/*
+@name Prominent Webhook
+@author Amelia#2716
+@version 1.0
+@description Make the icon for Webhook messages more prominent
+*/
+
+:root {
+    --custom-webhook-colour: #acf;
+}
+
+.app_body div[id] div[aria-label="Webhook"] {
+    color: var(--custom-webhook-colour);
+}

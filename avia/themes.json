@@ -1,0 +1,34 @@
+{
+	"themes": [
+		{
+			"id": "d109084a-933b-451c-a82a-2c1d43901b77",
+			"name": "Prominent Webhook",
+			"enabled": true,
+			"file": "themes/prominent-webhook.css"
+		},
+		{
+			"id": "c6942cc6-6f68-406b-a113-a4876ba2e6cc",
+			"name": "Background Image",
+			"enabled": true,
+			"file": "themes/background-image.css"
+		},
+		{
+			"id": "fd3fdde0-a88b-423c-b6c2-e23cd72b9125",
+			"name": "Less Prominent VC Button",
+			"enabled": true,
+			"file": "themes/less-prominent-vc-button.css"
+		},
+		{
+			"id": "fc962016-5658-44f8-b626-548e6493b9f7",
+			"name": "Fix Styling",
+			"enabled": true,
+			"file": "themes/fix-styling.css"
+		},
+		{
+			"id": "919d4065-2f00-4561-9c66-b66c5872eef9",
+			"name": "Custom Placeholder Theme",
+			"enabled": true,
+			"file": "themes/custom-placeholder-theme.css"
+		}
+	]
+}

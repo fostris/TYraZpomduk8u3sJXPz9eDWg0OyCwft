@@ -1,0 +1,18 @@
+# Only the customisation is tracked. The client build and the profile are not:
+#   - the build is ~350 MB (one exe is 215 MB, over GitHub's 100 MB limit);
+#   - the profile (%APPDATA%\aviaclient-desktop) holds the session token and
+#     the whole service-worker cache.
+# Everything is ignored by default and the tracked parts are whitelisted below,
+# so a freshly extracted client dropped into this folder stays out of git.
+
+*
+!/.gitignore
+!/README.md
+!/launcher/
+!/launcher/**
+!/config/
+!/config/**
+!/avia/
+!/avia/**
+!/scripts/
+!/scripts/**
