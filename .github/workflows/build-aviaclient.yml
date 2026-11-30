@@ -96,6 +96,9 @@ jobs:
           if (-not (Test-Path "src/out/AviaClient-win32-x64")) {
             throw "electron-forge did not produce src/out/AviaClient-win32-x64"
           }
+          if (-not (Test-Path "src/out/AviaClient-win32-x64/aviaclient-desktop.exe")) {
+            throw "the packaged build has no aviaclient-desktop.exe"
+          }
           & "C:\Program Files\7-Zip\7z.exe" a -tzip -mx=3 -mmt=on `
             AviaClient-win32-x64.zip .\src\out\AviaClient-win32-x64
           if ($LASTEXITCODE -ne 0) { throw "7z failed" }
@@ -103,9 +106,13 @@ jobs:
       - name: Pack the client customisation
         shell: pwsh
         run: |
-          & "C:\Program Files\7-Zip\7z.exe" a -tzip -mx=3 -mmt=on `
-            aviaclient-config.zip .\config\* -xr!.git
-          if ($LASTEXITCODE -ne 0) { throw "7z failed" }
+          # git archive packs only tracked files, so .git and the extracted
+          # client copy can never leak into the release.
+          git -C config archive --format=zip --prefix=aviaclient-config/ `
+            -o "$PWD/aviaclient-config.zip" HEAD
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path aviaclient-config.zip)) {
+            throw "git archive failed"
+          }
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
