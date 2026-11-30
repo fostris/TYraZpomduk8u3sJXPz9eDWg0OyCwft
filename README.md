@@ -78,6 +78,35 @@ powershell -ExecutionPolicy Bypass -File scripts\apply.ps1
 его при выходе. Чтобы восстановить и его, полностью закройте клиент через трей
 и запустите скрипт снова.
 
+## Сборка клиента на GitHub
+
+`.github/workflows/build-aviaclient.yml` собирает Windows-клиент из исходников
+[AvaLilac/for-desktop](https://github.com/AvaLilac/for-desktop) прямо на
+`windows-latest` — на нашем ПК ничего устанавливать не нужно.
+
+Запуск:
+
+- вручную: **Actions → Build AviaClient → Run workflow**, можно указать `ref`
+  (ветку/тег/коммит апстрима) и `tag` (имя релиза; пусто — только артефакты);
+- тегом: `git tag v1.8.4 && git push origin v1.8.4` — соберёт и опубликует
+  релиз с этим тегом.
+
+Что делает job:
+
+1. клонирует форк по указанному `ref` и подтягивает сабмодуль `assets` (иконки);
+2. убирает Linux-only workspace `node-pipewire` — на Windows он не нужен (в
+   Vite он `external`), а его сабмодуль объявлен по SSH;
+3. ставит Node 26 + pnpm 11.17 и зависимости (`--no-frozen-lockfile`: лок-файл
+   апстрима не совпадает с его `package.json`);
+4. собирает `pnpm package` (Electron Forge) и пакует
+   `AviaClient-win32-x64.zip` + `aviaclient-config.zip`;
+5. по тегу публикует GitHub Release с обоими архивами и ссылкой на исходники.
+
+Ограничения: сборка без подписи (Windows может показать SmartScreen), только
+`win32-x64`; macOS/Linux-артефакты не собираются. Исходники и наш репозиторий
+под AGPL-3.0 — при раздаче билда ссылка на исходники обязательна, она уже есть
+в описании релиза.
+
 ## Плагины
 
 Плагины берутся из набора [AviaPlugins](https://codeberg.org/0simp/AviaPlugins);

@@ -1,0 +1,142 @@
+name: Build AviaClient
+
+# Builds the Windows client from the public AviaClient sources and publishes a
+# release. The app source is not vendored here: the job clones
+# https://github.com/AvaLilac/for-desktop at the requested ref, so the same
+# workflow can rebuild any version.
+#
+# Run it manually with "Run workflow" (optionally with a release tag), or push
+# a tag like v1.8.4 to build and publish a release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "AvaLilac/for-desktop ref (branch, tag or commit)"
+        required: false
+        default: "main"
+      tag:
+        description: "Release tag to publish (empty = artifacts only)"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-aviaclient-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Windows build
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout client customisation
+        uses: actions/checkout@v4
+        with:
+          path: config
+
+      - name: Checkout AviaClient source
+        shell: pwsh
+        env:
+          SOURCE_REF: ${{ inputs.ref || 'main' }}
+        run: |
+          git config --global core.longpaths true
+          git clone --filter=blob:none https://github.com/AvaLilac/for-desktop.git src
+          git -C src fetch --depth 1 origin "$env:SOURCE_REF"
+          git -C src checkout --detach FETCH_HEAD
+          git -C src submodule update --init --depth 1 assets
+          echo "SOURCE_COMMIT=$(git -C src rev-parse HEAD)" >> $env:GITHUB_ENV
+
+      - name: Drop the Linux-only node-pipewire workspace
+        shell: pwsh
+        run: |
+          # node-pipewire is a Wayland helper (optional dependency, external in
+          # the Vite config). Its submodule is declared with an SSH URL and it
+          # tries to build native code on Windows, so the Windows build skips it.
+          (Get-Content src/pnpm-workspace.yaml) -notmatch "node-pipewire" |
+            Set-Content src/pnpm-workspace.yaml -Encoding utf8
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('src/package.json','utf8'));delete p.optionalDependencies;fs.writeFileSync('src/package.json',JSON.stringify(p,null,2)+'\n')"
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.17.0
+          run_install: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: src/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: src
+        run: |
+          pnpm --version
+          node --version
+          # The upstream lockfile does not match its package.json, so it is
+          # regenerated in the runner instead of failing on --frozen-lockfile.
+          pnpm install --no-frozen-lockfile
+
+      - name: Package the app
+        working-directory: src
+        run: pnpm package
+
+      - name: Pack the Windows build
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "src/out/AviaClient-win32-x64")) {
+            throw "electron-forge did not produce src/out/AviaClient-win32-x64"
+          }
+          & "C:\Program Files\7-Zip\7z.exe" a -tzip -mx=3 -mmt=on `
+            AviaClient-win32-x64.zip .\src\out\AviaClient-win32-x64
+          if ($LASTEXITCODE -ne 0) { throw "7z failed" }
+
+      - name: Pack the client customisation
+        shell: pwsh
+        run: |
+          & "C:\Program Files\7-Zip\7z.exe" a -tzip -mx=3 -mmt=on `
+            aviaclient-config.zip .\config\* -xr!.git
+          if ($LASTEXITCODE -ne 0) { throw "7z failed" }
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AviaClient-windows
+          path: |
+            AviaClient-win32-x64.zip
+            aviaclient-config.zip
+          compression-level: 0
+          retention-days: 14
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: AviaClient ${{ inputs.tag || github.ref_name }}
+          files: |
+            AviaClient-win32-x64.zip
+            aviaclient-config.zip
+          body: |
+            Сборка Windows-клиента из исходников
+            [AvaLilac/for-desktop](https://github.com/AvaLilac/for-desktop)
+            (`${{ env.SOURCE_COMMIT }}`).
+
+            **AviaClient-win32-x64.zip** — сам клиент. Распаковать в любую папку
+            и запустить `aviaclient-desktop.exe`; наш лаунчер подставляет
+            `--force-server=https://mystoat53382472.duckdns.org`.
+
+            **aviaclient-config.zip** — наша настройка (лаунчер, `config.json`,
+            QuickCSS, темы, плагины). Восстановление: распаковать и выполнить
+            `scripts\apply.ps1` (нужен Node.js 22+) или перенести файлы руками.
+
+            Исходный код — AGPL-3.0, как и требует лицензия Stoat Desktop.
