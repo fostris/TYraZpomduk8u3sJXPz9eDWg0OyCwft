@@ -15,6 +15,7 @@
 
 ```
 launcher/                 лаунчер, который запускает клиент на нашем сервере
+launcher/update.ps1       автообновление клиента перед запуском
 config/config.json        настройки AviaClient (трей, анимации, окно)
 avia/plugins.json         список плагинов: id, имя, включён, файл, источники
 avia/plugins/*.js         код локальных плагинов (avia_local_plugins)
@@ -78,6 +79,33 @@ powershell -ExecutionPolicy Bypass -File scripts\apply.ps1
 его при выходе. Чтобы восстановить и его, полностью закройте клиент через трей
 и запустите скрипт снова.
 
+## Автообновление клиента
+
+`Запустить AviaClient.cmd` перед стартом вызывает `update.ps1`. Скрипт:
+
+1. читает `client-version.txt` рядом с `aviaclient-desktop.exe` (его пишет
+   сборка и каждое успешное обновление);
+2. спрашивает последний релиз через GitHub API
+   (`releases/latest` в этом репозитории) и сравнивает теги;
+3. если релиз новее — скачивает `AviaClient-win32-x64.zip` и
+   `AviaClient-win32-x64.zip.sha256`, сверяет SHA-256, распаковывает во
+   временную папку и копирует файлы поверх установленного клиента (exe —
+   последним);
+4. записывает новый тег в `client-version.txt`.
+
+Обновление никогда не блокирует запуск: без сети, при ошибке API, неверной
+сумме или запущенном клиенте скрипт пишет `[update] warning: ...` и лаунчер
+стартует то, что уже установлено. Совсем отключить проверку можно
+переменной `AVIACLIENT_NO_UPDATE=1`. Проверить версии без скачивания:
+
+```
+powershell -ExecutionPolicy Bypass -File launcher\update.ps1 -ExePath "D:\AviaClient\aviaclient-desktop.exe" -Check
+```
+
+Клиент при этом должен быть закрыт (в том числе не висеть в трее): обновление
+не может заменить запущенный `app.asar`, и при работающем процессе скрипт
+пропускает шаг.
+
 ## Сборка клиента на GitHub
 
 `.github/workflows/build-aviaclient.yml` собирает Windows-клиент из исходников
@@ -88,11 +116,11 @@ powershell -ExecutionPolicy Bypass -File scripts\apply.ps1
 
 - вручную: **Actions → Build AviaClient → Run workflow**, можно указать `ref`
   (ветку/тег/коммит апстрима) и `tag` (имя релиза; пусто — только артефакты);
-- тегом: `git tag v1.8.4 && git push origin v1.8.4` — соберёт и опубликует
+- тегом: `git tag v1.8.5 && git push origin v1.8.5` — соберёт и опубликует
   релиз с этим тегом.
 
-Готовый релиз: [v1.8.4](https://github.com/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft/releases/tag/v1.8.4)
-— собран из `AvaLilac/for-desktop@796984a` за ~2 минуты.
+Готовый релиз: [v1.8.5](https://github.com/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft/releases/tag/v1.8.5)
+— собран из `AvaLilac/for-desktop@796984a`.
 
 Что делает job:
 
@@ -101,10 +129,12 @@ powershell -ExecutionPolicy Bypass -File scripts\apply.ps1
    Vite он `external`), а его сабмодуль объявлен по SSH;
 3. ставит Node 26 + pnpm 11.17 и зависимости (`--no-frozen-lockfile`: лок-файл
    апстрима не совпадает с его `package.json`);
-4. собирает `pnpm package` (Electron Forge) и пакует
+4. собирает `pnpm package` (Electron Forge), пишет в сборку
+   `client-version.txt` с тегом релиза и пакует
    `AviaClient-win32-x64.zip` (7-Zip) + `aviaclient-config.zip` (`git archive`,
    только отслеживаемые файлы, без `.git`);
-5. по тегу публикует GitHub Release с обоими архивами и ссылкой на исходники.
+5. считает SHA-256 архива в `AviaClient-win32-x64.zip.sha256` и по тегу
+   публикует GitHub Release с тремя файлами и ссылкой на исходники.
 
 Мелочи, на которые не надо реагировать при следующей сборке:
 

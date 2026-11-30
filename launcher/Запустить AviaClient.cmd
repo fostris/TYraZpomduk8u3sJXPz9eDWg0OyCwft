@@ -2,6 +2,10 @@
 rem Launches Avia Client pointed at our self-hosted Stoat server.
 rem The app remembers the server only through the --force-server flag,
 rem exactly like the official Stoat Desktop launcher.
+rem
+rem Before starting, update.ps1 checks the latest GitHub release and updates
+rem the unpacked client in place when a newer one exists. It never blocks the
+rem launch: offline or on any error the installed build starts anyway.
 
 setlocal EnableExtensions
 
@@ -51,6 +55,10 @@ if not exist "%EXE%" goto bad
 >"%CFG%" echo %EXE%
 
 :run
+rem Pull a newer client release first (checks GitHub, verifies SHA-256 and
+rem overlays the files). Skipped when AVIACLIENT_NO_UPDATE=1 or the client is
+rem already running.
+if exist "%~dp0update.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0update.ps1" -ExePath "%EXE%"
 start "" "%EXE%" --force-server=%URL%
 exit /b 0
 

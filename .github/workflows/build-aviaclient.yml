@@ -90,6 +90,19 @@ jobs:
         working-directory: src
         run: pnpm package
 
+      - name: Stamp the client version
+        shell: pwsh
+        run: |
+          # client-version.txt is what the launcher's update.ps1 compares with
+          # the latest release tag, so it has to travel inside the zip.
+          $tag = "${{ inputs.tag }}"
+          if (-not $tag -and $env:GITHUB_REF -like 'refs/tags/*') { $tag = $env:GITHUB_REF_NAME }
+          if (-not $tag) { $tag = "dev-$($env:SOURCE_COMMIT.Substring(0, 7))" }
+          Set-Content -LiteralPath "src/out/AviaClient-win32-x64/client-version.txt" `
+            -Value $tag -Encoding ascii
+          "CLIENT_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "client version: $tag"
+
       - name: Pack the Windows build
         shell: pwsh
         run: |
@@ -102,6 +115,16 @@ jobs:
           & "C:\Program Files\7-Zip\7z.exe" a -tzip -mx=3 -mmt=on `
             AviaClient-win32-x64.zip .\src\out\AviaClient-win32-x64
           if ($LASTEXITCODE -ne 0) { throw "7z failed" }
+
+      - name: Checksum the Windows build
+        shell: pwsh
+        run: |
+          # The launcher verifies this hash before overwriting an installed
+          # client, so it has to be published next to the zip.
+          $hash = (Get-FileHash -LiteralPath AviaClient-win32-x64.zip -Algorithm SHA256).Hash.ToLower()
+          Set-Content -LiteralPath AviaClient-win32-x64.zip.sha256 `
+            -Value "$hash  AviaClient-win32-x64.zip" -Encoding ascii
+          Get-Content -LiteralPath AviaClient-win32-x64.zip.sha256
 
       - name: Pack the client customisation
         shell: pwsh
@@ -120,6 +143,7 @@ jobs:
           name: AviaClient-windows
           path: |
             AviaClient-win32-x64.zip
+            AviaClient-win32-x64.zip.sha256
             aviaclient-config.zip
           compression-level: 0
           retention-days: 14
@@ -132,15 +156,21 @@ jobs:
           name: AviaClient ${{ inputs.tag || github.ref_name }}
           files: |
             AviaClient-win32-x64.zip
+            AviaClient-win32-x64.zip.sha256
             aviaclient-config.zip
           body: |
             Сборка Windows-клиента из исходников
             [AvaLilac/for-desktop](https://github.com/AvaLilac/for-desktop)
-            (`${{ env.SOURCE_COMMIT }}`).
+            (`${{ env.SOURCE_COMMIT }}`). Версия: `${{ env.CLIENT_TAG }}`.
 
             **AviaClient-win32-x64.zip** — сам клиент. Распаковать в любую папку
             и запустить `aviaclient-desktop.exe`; наш лаунчер подставляет
             `--force-server=https://mystoat53382472.duckdns.org`.
+
+            Лаунчер `Запустить AviaClient.cmd` сам проверяет этот релиз при
+            запуске: если тег новее, скачивает zip, сверяет SHA-256 с
+            **AviaClient-win32-x64.zip.sha256** и распаковывает поверх старой
+            версии. Ручная переустановка нужна только при желании чистой копии.
 
             **aviaclient-config.zip** — наша настройка (лаунчер, `config.json`,
             QuickCSS, темы, плагины). Восстановление: распаковать и выполнить
