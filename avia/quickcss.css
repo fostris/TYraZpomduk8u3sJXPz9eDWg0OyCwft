@@ -1,22 +1,22 @@
 /*
-  Discord-like QuickCSS for Stoat / Avia Client
+  QuickCSS в стиле Discord для Stoat / Avia Client
   ---------------------------------------------------------------
-  Paste into: Avia Client -> QuickCSS -> enable -> Reload.
-  Disable the theme to get the normal Stoat colours back.
+  Вставьте в: Avia Client -> QuickCSS -> включить -> Перезагрузить.
+  Отключите тему, чтобы вернуть обычные цвета Stoat.
 
-  Stoat writes its palette as inline CSS variables on <body>, so
-  every override below needs !important.
+  Stoat записывает свою палитру как inline CSS-переменные на <body>,
+  поэтому каждому переопределению ниже нужен !important.
 */
 
 body {
-  /* ---- accent ---------------------------------------------------- */
+  /* ---- акцент ---------------------------------------------------- */
   --md-sys-color-primary: #5865f2 !important;
   --md-sys-color-on-primary: #ffffff !important;
   --md-sys-color-primary-container: #404249 !important;
   --md-sys-color-on-primary-container: #ffffff !important;
   --md-sys-color-inverse-primary: #4752c4 !important;
 
-  /* ---- secondary / tertiary ------------------------------------- */
+  /* ---- вторичный / третичный ------------------------------------ */
   --md-sys-color-secondary: #4e5058 !important;
   --md-sys-color-on-secondary: #ffffff !important;
   --md-sys-color-secondary-container: #2b2d31 !important;
@@ -27,13 +27,13 @@ body {
   --md-sys-color-tertiary-container: #5c2a47 !important;
   --md-sys-color-on-tertiary-container: #ffd9ec !important;
 
-  /* ---- errors ---------------------------------------------------- */
+  /* ---- ошибки ---------------------------------------------------- */
   --md-sys-color-error: #da373c !important;
   --md-sys-color-on-error: #ffffff !important;
   --md-sys-color-error-container: #a12830 !important;
   --md-sys-color-on-error-container: #ffffff !important;
 
-  /* ---- base surfaces -------------------------------------------- */
+  /* ---- базовые поверхности -------------------------------------- */
   --md-sys-color-background: #1e1f22 !important;
   --md-sys-color-on-background: #dbdee1 !important;
   --md-sys-color-surface: #313338 !important;
@@ -45,11 +45,11 @@ body {
   --md-sys-color-surface-bright: #3f4147 !important;
 
   /*
-    Stoat puts the chat itself on "lowest", the channel sidebar on
-    "low" and the area behind the panels on body/#root:
-      chat      #313338
-      sidebar   #2b2d31
-      rail/edge #1e1f22
+    Stoat кладёт сам чат на "lowest", сайдбар каналов на
+    "low", а область за панелями — на body/#root:
+      чат       #313338
+      сайдбар   #2b2d31
+      рейл/край #1e1f22
   */
   --md-sys-color-surface-container-lowest: #313338 !important;
   --md-sys-color-surface-container-low: #2b2d31 !important;
@@ -57,7 +57,7 @@ body {
   --md-sys-color-surface-container-high: #2b2d31 !important;
   --md-sys-color-surface-container-highest: #383a40 !important;
 
-  /* ---- lines / shadows ------------------------------------------ */
+  /* ---- линии / тени --------------------------------------------- */
   --md-sys-color-outline: #3f4147 !important;
   --md-sys-color-outline-variant: #3f4147 !important;
   --md-sys-color-shadow: #000000 !important;
@@ -65,13 +65,13 @@ body {
   --md-sys-color-inverse-surface: #f2f3f5 !important;
   --md-sys-color-inverse-on-surface: #313338 !important;
 
-  /* ---- presence dots -------------------------------------------- */
+  /* ---- индикаторы присутствия ----------------------------------- */
   --brand-presence-online: #23a55a !important;
   --brand-presence-idle: #f0b232 !important;
   --brand-presence-busy: #f23f43 !important;
   --brand-presence-invisible: #80848e !important;
 
-  /* ---- typography & shape --------------------------------------- */
+  /* ---- типографика и форма -------------------------------------- */
   --fonts-primary: "gg sans", "Noto Sans", "Segoe UI", "Inter", sans-serif !important;
   --fonts-monospace: "Consolas", "JetBrains Mono", monospace !important;
   --borderRadius-xs: 3px !important;
@@ -81,7 +81,7 @@ body {
   --borderRadius-xl: 8px !important;
   --borderRadius-full: 9999px !important;
 
-  /* ---- mdui components (must stay "R, G, B") -------------------- */
+  /* ---- компоненты mdui (должны оставаться "R, G, B") ------------- */
   --mdui-color-primary: 88, 101, 242 !important;
   --mdui-color-on-primary: 255, 255, 255 !important;
   --mdui-color-primary-container: 64, 66, 73 !important;
@@ -126,16 +126,16 @@ body {
   --mdui-color-surface-tint-color: 88, 101, 242 !important;
 }
 
-/* Stoat hardcodes the outer background to #191919. */
+/* Stoat жёстко задаёт внешний фон #191919. */
 body,
 #root {
   background: #1e1f22 !important;
 }
 
 /*
-  Stoat rounds the main panels with a hardcoded 30px.
-  These two generated classes are build-specific: if a client update
-  changes the hashes, the corners simply go back to 30px.
+  Stoat скругляет основные панели жёстко заданными 30px.
+  Эти два сгенерированных класса зависят от сборки: если обновление
+  клиента изменит хеши, углы просто вернутся к 30px.
 */
 .fOZDCi {
   border-start-start-radius: 8px !important;
@@ -144,7 +144,7 @@ body,
   border-end-start-radius: 8px !important;
 }
 
-/* Discord-style thin scrollbars (where the browser scrollbar is used). */
+/* Тонкие полосы прокрутки в стиле Discord (там, где используется браузерная). */
 * {
   scrollbar-color: #1a1b1e #2b2d31;
 }

@@ -1,0 +1,578 @@
+{
+  "version": "1.8.6-ru-2",
+  "comment": "Exact-string Russian localisation of the AviaClient Electron sources. Applied at build time by scripts/patch-client.mjs after `pnpm package`. Each entry is [from, to]; `from` must occur in the unpatched asar, `to` must be absent before patching.",
+  "files": {
+    ".vite/build/ForceEnglish.js": [
+      ["\"Appearance\"", "\"Внешний вид\""],
+      ["\"User Settings\"", "\"Настройки пользователя\""],
+      ["\"Joined\"", "\"Присоединился\""],
+      ["\"Badges\"", "\"Значки\""]
+    ],
+    ".vite/build/aviaclientcategory.js": [
+      [
+        "s.textContent.trim()===\"User Settings\"",
+        "[\"Настройки пользователя\",\"User Settings\"].includes(s.textContent.trim())"
+      ],
+      [
+        "i.textContent=\"AVIA CLIENT SETTINGS\"",
+        "i.textContent=\"НАСТРОЙКИ AVIA CLIENT\""
+      ],
+      [
+        "e.querySelector(\"div > svg + div > div\").textContent===\"Appearance\"",
+        "[\"Внешний вид\",\"Appearance\"].includes(e.querySelector(\"div > svg + div > div\").textContent)"
+      ]
+    ],
+    ".vite/build/badges.js": [
+      ["textContent.trim()!==\"Bio\"", "textContent.trim()!==\"О себе\""],
+      ["textContent.trim()!==\"Joined\"", "textContent.trim()!==\"Присоединился\""],
+      ["textContent.trim()===\"Joined\"", "textContent.trim()===\"Присоединился\""],
+      ["textContent.trim()!==\"Badges\"", "textContent.trim()!==\"Значки\""],
+      ["f.textContent=\"Badges\"", "f.textContent=\"Значки\""]
+    ],
+    ".vite/build/clientBackup.js": [
+      [
+        "textContent.trim()===\"Spellchecker\"",
+        "textContent.trim()===\"Проверка правописания\""
+      ],
+      [
+        "textContent.trim()===\"Show corrections and suggestions as you type.\"",
+        "textContent.trim()===\"Показывать исправления и предложения во время печати.\""
+      ],
+      [
+        "o.textContent=\"AviaClient Backup\"",
+        "o.textContent=\"Резервное копирование AviaClient\""
+      ],
+      [
+        "l.textContent=\"Backup or Restore all client data\"",
+        "l.textContent=\"Резервное копирование и восстановление данных клиента\""
+      ],
+      [
+        "l.textContent=\"⬇ Export localStorage\"",
+        "l.textContent=\"⬇ Экспорт localStorage\""
+      ],
+      [
+        "r.textContent=\"⬆ Import localStorage\"",
+        "r.textContent=\"⬆ Импорт localStorage\""
+      ],
+      [
+        "`✓ Exported ${localStorage.length} keys`",
+        "`✓ Экспортировано ключей: ${localStorage.length}`"
+      ],
+      ["`✓ Imported ${m} keys`", "`✓ Импортировано ключей: ${m}`"],
+      [
+        "o.textContent=\"✗ Invalid JSON file\"",
+        "o.textContent=\"✗ Некорректный JSON-файл\""
+      ]
+    ],
+    ".vite/build/disableTrayIcon.js": [
+      [
+        "n.textContent.trim()===\"Hardware Acceleration\"",
+        "n.textContent.trim()===\"Аппаратное Ускорение\""
+      ],
+      [
+        "n.textContent.trim()===\"Use the graphics card to improve performance.\"",
+        "n.textContent.trim()===\"Использовать видеокарту для повышения производительности.\""
+      ],
+      [
+        "t.textContent=\"Disable Tray Icon Click\"",
+        "t.textContent=\"Отключить клик по значку в трее\""
+      ],
+      [
+        "r.textContent=\"Prevents tray icon from toggling the app window.\"",
+        "r.textContent=\"Запрещает переключение окна по клику на значок в трее.\""
+      ]
+    ],
+    ".vite/build/headliner.js": [
+      [
+        "textContent.trim()===\"Spellchecker\"",
+        "textContent.trim()===\"Проверка правописания\""
+      ],
+      [
+        "textContent.trim()===\"Show corrections and suggestions as you type.\"",
+        "textContent.trim()===\"Показывать исправления и предложения во время печати.\""
+      ],
+      ["n.textContent=\"Headliner is ON\"", "n.textContent=\"Заголовок включён\""],
+      [
+        "n.textContent=\"Modify the Stoat name in the titlebar to say anything you want\"",
+        "n.textContent=\"Заменить название Stoat в заголовке окна на свой текст\""
+      ],
+      ["s.textContent=\"Activate headliner\"", "s.textContent=\"Включить заголовок\""],
+      [
+        "c.textContent=\"Modify the Stoat name in the titlebar to say anything you want\"",
+        "c.textContent=\"Заменить название Stoat в заголовке окна на свой текст\""
+      ],
+      ["o.title=\"Edit headliner settings\"", "o.title=\"Настройки заголовка\""],
+      ["label:\"Content\"", "label:\"Текст\""],
+      ["label:\"Left (px)\"", "label:\"Слева (px)\""],
+      ["label:\"Top (%)\"", "label:\"Сверху (%)\""],
+      ["label:\"Font Size\"", "label:\"Размер шрифта\""],
+      ["label:\"Font Weight\"", "label:\"Насыщенность шрифта\""],
+      ["s.textContent=\"Apply\"", "s.textContent=\"Применить\""]
+    ],
+    ".vite/build/LoginWithToken.js": [
+      [
+        "\"https://stoat.chat/api/users/@me\"",
+        "location.origin+\"/api/users/@me\""
+      ],
+      ["\"Invalid token\"", "\"Неверный токен\""],
+      [">Login With Token</span>", ">Вход по токену</span>"],
+      ["label=\"Session Token\"", "label=\"Токен сессии\""],
+      [">Close\n", ">Закрыть\n"],
+      [">Login\n", ">Войти\n"],
+      ["e.textContent=\"Logging in…\"", "e.textContent=\"Вход…\""],
+      ["o(\"Enter a token!\")", "o(\"Введите токен!\")"],
+      ["o(\"Invalid token!\")", "o(\"Неверный токен!\")"],
+      ["e.textContent=\"Login\"", "e.textContent=\"Войти\""],
+      [
+        "i.textContent.trim()===\"Sign Up\"",
+        "[\"Зарегистрироваться\",\"Sign Up\"].includes(i.textContent.trim())"
+      ],
+      ["e.textContent=\"Login With Token\"", "e.textContent=\"Вход по токену\""]
+    ],
+    ".vite/build/pluginsupport.js": [
+      ["\"Plugins\"", "\"Плагины\""],
+      [
+        "r.textContent=`User Plugins: ${a.length}`",
+        "r.textContent=`Пользовательские плагины: ${a.length}`"
+      ],
+      ["a.placeholder=\"Name\"", "a.placeholder=\"Название\""],
+      ["r.placeholder=\"Plugin URL\"", "r.placeholder=\"Ссылка на плагин\""],
+      ["d.textContent=\"+ Add\"", "d.textContent=\"+ Добавить\""],
+      ["o.textContent=\"Refresh\"", "o.textContent=\"Обновить\""],
+      ["p.placeholder=\"Search plugins…\"", "p.placeholder=\"Поиск плагинов…\""],
+      [
+        "\"No plugins yet. Add one above.\"",
+        "\"Плагинов пока нет. Добавьте выше.\""
+      ],
+      ["\"No plugins match your search.\"", "\"Ничего не найдено.\""],
+      [
+        "s.textContent=`Viewing: ${e.name}`",
+        "s.textContent=`Просмотр: ${e.name}`"
+      ],
+      ["a.textContent=\"READ ONLY\"", "a.textContent=\"ТОЛЬКО ЧТЕНИЕ\""],
+      ["m.textContent=\"Fetching source…\"", "m.textContent=\"Загрузка исходника…\""],
+      [
+        "m.textContent=`Failed to fetch source: ${u.message}`",
+        "m.textContent=`Не удалось загрузить исходник: ${u.message}`"
+      ],
+      ["\"In Local\"", "\"Локально\""],
+      ["\"To Local\"", "\"В локальные\""],
+      ["c.textContent=\"Failed\"", "c.textContent=\"Ошибка\""],
+      ["c.textContent=\"Local\"", "c.textContent=\"Локально\""],
+      ["C.textContent=\"View\"", "C.textContent=\"Открыть\""]
+    ],
+    ".vite/build/LocalPlugins.js": [
+      ["\"Local Plugins\"", "\"Локальные плагины\""],
+      [
+        "`Local Plugins: ${c.length}`",
+        "`Локальные плагины: ${c.length}`"
+      ],
+      ["c.textContent=\"+ New\"", "c.textContent=\"+ Новый\""],
+      ["l.textContent=\"Import\"", "l.textContent=\"Импорт\""],
+      ["m.textContent=\"Import JS files\"", "m.textContent=\"Перетащите JS-файлы\""],
+      ["p.placeholder=\"Search plugins…\"", "p.placeholder=\"Поиск плагинов…\""],
+      [
+        "\"No local plugins yet. Add one above.\"",
+        "\"Локальных плагинов пока нет. Добавьте выше.\""
+      ],
+      ["\"No plugins match your search.\"", "\"Ничего не найдено.\""],
+      ["r.placeholder=\"Plugin name\"", "r.placeholder=\"Название плагина\""],
+      ["`Editing: ${e.name}`", "`Редактирование: ${e.name}`"],
+      ["l.textContent=\"💾 Save\"", "l.textContent=\"💾 Сохранить\""],
+      [
+        "d.textContent=\"▶ Save & Run\"",
+        "d.textContent=\"▶ Сохранить и запустить\""
+      ],
+      ["l.textContent=\"✓ Saved\"", "l.textContent=\"✓ Сохранено\""],
+      ["d.textContent=\"✓ Ran!\"", "d.textContent=\"✓ Запущено!\""],
+      ["S.textContent=\"Export\"", "S.textContent=\"Экспорт\""],
+      ["S.title=\"Download as .js file\"", "S.title=\"Скачать как .js\""],
+      ["P.textContent=\"✏ Edit\"", "P.textContent=\"✏ Изменить\""],
+      ["t.title=\"Check for update\"", "t.title=\"Проверить обновления\""],
+      ["\"Checking...\"", "\"Проверка...\""],
+      [
+        "d.textContent=\"Update Available\"",
+        "d.textContent=\"Доступно обновление\""
+      ],
+      ["g.textContent=\"Plugin\"", "g.textContent=\"Плагин\""],
+      ["v.textContent=\"Current version\"", "v.textContent=\"Текущая версия\""],
+      ["i.textContent=\"Latest version\"", "i.textContent=\"Последняя версия\""],
+      [
+        "\"Any local changes you made to this plugin will be overwritten. Since this plugin is currently running, you will need to restart your client for the update to take effect.\"",
+        "\"Все локальные изменения этого плагина будут перезаписаны. Плагин сейчас запущен, поэтому для применения обновления перезапустите клиент.\""
+      ],
+      [
+        "\"Any local changes you made to this plugin will be overwritten.\"",
+        "\"Все локальные изменения этого плагина будут перезаписаны.\""
+      ],
+      [">Cancel\"", ">Отмена\""],
+      [">Update\"", ">Обновить\""],
+      [">Close\"", ">Закрыть\""],
+      ["T(\"Cannot Update\"", "T(\"Невозможно обновить\""],
+      [
+        "\"The remote plugin at the update URL does not have a @VERSION defined. Cannot compare versions.\"",
+        "\"У удалённого плагина по адресу обновления не задан @VERSION. Невозможно сравнить версии.\""
+      ],
+      [
+        "`\"${e.name}\" does not have @UPDATEURL and @VERSION defined in its header. The plugin author must add these for update checking to work.`",
+        "`У плагина «${e.name}» в заголовке не заданы @UPDATEURL и @VERSION. Автор плагина должен добавить их, чтобы проверка обновлений работала.`"
+      ],
+      ["T(\"Up to Date\"", "T(\"Актуальная версия\""],
+      [
+        "`\"${e.name}\" is already on the latest version (${o}).`",
+        "`Плагин «${e.name}» уже обновлён до последней версии (${o}).`"
+      ],
+      ["T(\"Updated\"", "T(\"Обновлено\""],
+      [
+        "`\"${e.name}\" has been updated to version ${d}.`",
+        "`Плагин «${e.name}» обновлён до версии ${d}.`"
+      ],
+      ["T(\"Update Failed\"", "T(\"Ошибка обновления\""],
+      [
+        "`Could not fetch the update for \"${e.name}\". Check that the @UPDATEURL is correct and accessible.\n\n${s.message}`",
+        "`Не удалось загрузить обновление для «${e.name}». Проверьте, что @UPDATEURL указан верно и доступен.\n\n${s.message}`"
+      ]
+    ],
+    ".vite/build/themes.js": [
+      ["\"Themes\"", "\"Темы\""],
+      ["o.textContent=\"+ New\"", "o.textContent=\"+ Новая\""],
+      [
+        "\"Drop .css or .txt files here\"",
+        "\"Перетащите сюда файлы .css или .txt\""
+      ],
+      ["\"Import Theme\"", "\"Импортировать тему\""],
+      [
+        "\"No themes yet. Import or create one above.\"",
+        "\"Тем пока нет. Импортируйте или создайте выше.\""
+      ],
+      ["\"Theme Editor — \"", "\"Редактор темы — \""],
+      ["\"Unknown Theme\"", "\"Неизвестная тема\""],
+      ["\"Unknown\"", "\"Неизвестен\""],
+      ["\"No Description Available\"", "\"Описание отсутствует\""],
+      [
+        "a.enabled?\"Disable\":\"Enable\"",
+        "a.enabled?\"Отключить\":\"Включить\""
+      ],
+      ["k.textContent=\"Edit\"", "k.textContent=\"Изменить\""],
+      ["w.textContent=\"Export\"", "w.textContent=\"Экспорт\""],
+      [
+        "w.title=\"Download theme as .css\"",
+        "w.title=\"Скачать тему как .css\""
+      ]
+    ],
+    ".vite/build/repofrontend.js": [
+      ["\"Plugins & Themes Repo\"", "\"Репозиторий плагинов и тем\""],
+      ["c.textContent=\"Plugins\"", "c.textContent=\"Плагины\""],
+      ["d.textContent=\"Themes\"", "d.textContent=\"Темы\""],
+      [
+        "\"Search plugins or authors…\"",
+        "\"Поиск плагинов или авторов…\""
+      ],
+      ["\"Search themes or authors…\"", "\"Поиск тем или авторов…\""],
+      [
+        "<div class=\"avia-repo-empty\">No plugins found.</div>",
+        "<div class=\"avia-repo-empty\">Плагины не найдены.</div>"
+      ],
+      [
+        "<div class=\"avia-repo-empty\">Loading plugins…</div>",
+        "<div class=\"avia-repo-empty\">Загрузка плагинов…</div>"
+      ],
+      [
+        "<div class=\"avia-repo-empty\">Failed to fetch plugins.</div>",
+        "<div class=\"avia-repo-empty\">Не удалось загрузить плагины.</div>"
+      ],
+      [
+        "<div class=\"avia-repo-empty\">No themes found.</div>",
+        "<div class=\"avia-repo-empty\">Темы не найдены.</div>"
+      ],
+      [
+        "<div class=\"avia-repo-empty\">Loading themes…</div>",
+        "<div class=\"avia-repo-empty\">Загрузка тем…</div>"
+      ],
+      [
+        "<div class=\"avia-repo-empty\">Failed to fetch themes.</div>",
+        "<div class=\"avia-repo-empty\">Не удалось загрузить темы.</div>"
+      ],
+      ["\"Install\"", "\"Установить\""],
+      ["\"Installed\"", "\"Установлено\""],
+      ["\"Install to local\"", "\"Установить локально\""],
+      ["\"Local ✕\"", "\"Локально ✕\""],
+      ["\"In Local\"", "\"Локально\""],
+      ["\"Install CSS\"", "\"Установить CSS\""],
+      [
+        "\"Failed to fetch theme CSS.\"",
+        "\"Не удалось загрузить CSS темы.\""
+      ],
+      ["\"Unknown\"", "\"Неизвестен\""]
+    ],
+    ".vite/build/whatsnew.js": [
+      ["\"What's new\"", "\"Что нового\""],
+      ["\"What's New\"", "\"Что нового\""],
+      ["\"Close\"", "\"Закрыть\""],
+      ["Failed to load What's New.", "Не удалось загрузить список изменений."]
+    ],
+    ".vite/build/menu.js": [
+      [
+        "t.textContent=\"No buttons registered\"",
+        "t.textContent=\"Кнопки не зарегистрированы\""
+      ],
+      [
+        "n.setAttribute(\"aria-label\",\"Avia Menu\")",
+        "n.setAttribute(\"aria-label\",\"Меню Avia\")"
+      ]
+    ],
+    ".vite/build/AccountSwitcher.js": [
+      [
+        "name:\"Account Switcher\"",
+        "name:\"Переключение аккаунтов\""
+      ],
+      [
+        "E=\"https://api.stoat.chat\"",
+        "E=location.origin+\"/api\""
+      ],
+      [
+        "fetch(\"https://api.stoat.chat/auth/session/login\"",
+        "fetch(E+\"/auth/session/login\""
+      ],
+      [
+        "location.href=\"https://stoat.chat/app\"",
+        "location.href=location.origin+\"/app\""
+      ],
+      ["\"Token is invalid or expired\"", "\"Токен недействителен или истёк\""],
+      ["\"Unknown\"", "\"Неизвестно\""],
+      ["\"Login failed\"", "\"Не удалось войти\""],
+      ["n.placeholder=\"Email\"", "n.placeholder=\"Почта\""],
+      ["o.placeholder=\"Password\"", "o.placeholder=\"Пароль\""],
+      ["c.textContent=\"Cancel\"", "c.textContent=\"Отмена\""],
+      ["r.textContent=\"Add Account\"", "r.textContent=\"Добавить аккаунт\""],
+      [
+        "s.textContent=\"Please enter both email and password.\"",
+        "s.textContent=\"Введите почту и пароль.\""
+      ],
+      ["s.textContent=\"Account added!\"", "s.textContent=\"Аккаунт добавлен!\""],
+      ["s.textContent=\"Error: \"", "s.textContent=\"Ошибка: \""],
+      ["\"Unknown error\"", "\"Неизвестная ошибка\""],
+      ["e.textContent=\"Loading accounts...\"", "e.textContent=\"Загрузка аккаунтов...\""],
+      [
+        "<div class=\"accsw-empty\">No accounts saved. Click + to add one.</div>",
+        "<div class=\"accsw-empty\">Нет сохранённых аккаунтов. Нажмите +, чтобы добавить.</div>"
+      ],
+      [
+        "`Fetching ${n.length} account(s)...`",
+        "`Загрузка аккаунтов: ${n.length}...`"
+      ],
+      [
+        "c.title=\"Click to switch to this account\"",
+        "c.title=\"Переключиться на этот аккаунт\""
+      ],
+      ["\"Unable to fetch\"", "\"Не удалось загрузить\""],
+      ["\"Token may be expired\"", "\"Возможно, токен истёк\""],
+      ["p.title=\"Remove account\"", "p.title=\"Удалить аккаунт\""],
+      ["\"Switch failed: \"", "\"Не удалось переключиться: \""],
+      ["\"Unable to switch\"", "\"Не удалось переключиться\""],
+      ["o.textContent=\"Account Switcher\"", "o.textContent=\"Переключение аккаунтов\""],
+      [
+        "a.title=\"Save currently logged-in account\"",
+        "a.title=\"Сохранить текущий аккаунт\""
+      ],
+      [
+        "\"Could not find a session token. Are you logged in?\"",
+        "\"Не найден токен сессии. Вы вошли в аккаунт?\""
+      ],
+      [
+        "\"This account is already saved.\"",
+        "\"Этот аккаунт уже сохранён.\""
+      ],
+      [
+        "r.title=\"Add account with email and password\"",
+        "r.title=\"Добавить аккаунт по почте и паролю\""
+      ],
+      [
+        "\"Accounts with two-factor authentication are not supported.\"",
+        "\"Аккаунты с двухфакторной аутентификацией не поддерживаются.\""
+      ],
+      ["b.textContent=\"Close\"", "b.textContent=\"Закрыть\""],
+      ["r.textContent=\"Switch Accounts\"", "r.textContent=\"Сменить аккаунт\""]
+    ],
+    ".vite/build/UpdateChecker.js": [
+      [
+        "https://raw.githubusercontent.com/AvaLilac/for-desktop/refs/heads/main/package.json",
+        "https://api.github.com/repos/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft/releases/latest"
+      ],
+      [
+        "https://github.com/AvaLilac/for-desktop/releases",
+        "https://github.com/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft/releases"
+      ],
+      [
+        "((t=(await(await fetch(b)).json()).aviaVersion)==null?void 0:t.trim())",
+        "((t=(await(await fetch(b)).json()).tag_name)==null?void 0:t.trim().replace(/^v/,\"\"))"
+      ],
+      ["\"Spellchecker\"", "\"Проверка правописания\""],
+      [
+        "\"Show corrections and suggestions as you type.\"",
+        "\"Показывать исправления и предложения во время печати.\""
+      ],
+      ["o.textContent=\"Update Available\"", "o.textContent=\"Доступно обновление\""],
+      ["m.textContent=\"Your current version\"", "m.textContent=\"Ваша версия\""],
+      ["f.textContent=n||\"Unknown\"", "f.textContent=n||\"Неизвестно\""],
+      ["h.textContent=\"Latest version\"", "h.textContent=\"Последняя версия\""],
+      [
+        "`You are currently on version ${n||\"Unknown\"}. The latest version of AviaClient is ${e}.`",
+        "`У вас установлена версия ${n||\"Неизвестно\"}. Последняя версия AviaClient — ${e}.`"
+      ],
+      [">Close\"", ">Закрыть\""],
+      [">Update Now\"", ">Обновить сейчас\""],
+      ["t.textContent=\"Update Checker\"", "t.textContent=\"Проверка обновлений\""],
+      [
+        "s.textContent=\"Get notified when a new AviaClient version is available\"",
+        "s.textContent=\"Уведомлять о выходе новой версии AviaClient\""
+      ]
+    ],
+    ".vite/build/aviafavsystem.js": [
+      ["o.textContent=\"Favorites\"", "o.textContent=\"Избранное\""],
+      ["i.placeholder=\"Paste a link...\"", "i.placeholder=\"Вставьте ссылку...\""],
+      [
+        "d.placeholder=\"Title (optional)\"",
+        "d.placeholder=\"Название (необязательно)\""
+      ],
+      ["r.textContent=\"Add\"", "r.textContent=\"Добавить\""],
+      ["l.textContent=\"No favorites yet\"", "l.textContent=\"В избранном пока пусто\""],
+      [
+        "a.onclick=z,a.style.position=\"relative\"",
+        "a.style.position=\"relative\",a.setAttribute(\"aria-label\",\"Избранное\"),a.onclick=z"
+      ]
+    ],
+    ".vite/build/inject.js": [
+      ["\"Font Loader\"", "\"Загрузчик шрифтов\""],
+      ["\"Active: \"", "\"Активен: \""],
+      ["\"No custom font active\"", "\"Свой шрифт не выбран\""],
+      ["s.textContent=\"URL\"", "s.textContent=\"Ссылка\""],
+      ["a.textContent=\"Local File\"", "a.textContent=\"Локальный файл\""],
+      [
+        "b.textContent=\"Drop a font file here or click to browse\"",
+        "b.textContent=\"Перетащите файл шрифта сюда или нажмите для выбора\""
+      ],
+      ["C.textContent=\"Remove Font\"", "C.textContent=\"Удалить шрифт\""],
+      ["w.textContent=\"Close\"", "w.textContent=\"Закрыть\""],
+      ["m.textContent=\"Apply\"", "m.textContent=\"Применить\""],
+      ["\"Ava's Linktree\"", "\"Ссылки автора\""],
+      ["\"Stoat Server\"", "\"Сервер Stoat\""]
+    ],
+    ".vite/build/aviaversion.js": [
+      [
+        "`Verison ${d} (Based on Stoat ${r})`",
+        "`Версия ${d} (на базе Stoat ${r})`"
+      ]
+    ],
+    ".vite/build/aviadesktopversion.js": [
+      [
+        "!e||!t||!e.textContent.includes(\"Stoat for Desktop\")||!t.textContent.toLowerCase().startsWith(\"version: \")",
+        "!e||!t||!e.textContent.includes(\"Stoat for Desktop\")||!/^(version|версия): /i.test(t.textContent)"
+      ],
+      [
+        "t.textContent=`Web: ${t.textContent.substring(9)}`",
+        "t.textContent=`Веб: ${t.textContent.replace(/^(version|версия): /i,\"\")}`"
+      ]
+    ],
+    ".vite/build/main.js": [
+      ["label:\"Versions\"", "label:\"Версии\""],
+      ["label:\"About\"", "label:\"О программе\""],
+      [
+        "label:te.isVisible()?\"Hide App\":\"Show App\"",
+        "label:te.isVisible()?\"Скрыть приложение\":\"Показать приложение\""
+      ],
+      ["label:\"Restart App\"", "label:\"Перезапустить приложение\""],
+      ["label:\"Quit App\"", "label:\"Выход\""],
+      ["label:\"Add to dictionary\"", "label:\"Добавить в словарь\""],
+      ["label:\"Toggle spellcheck\"", "label:\"Проверка правописания\""],
+      [
+        "title:\"Update Available\",body:\"Restart the app to install the update.\"",
+        "title:\"Доступно обновление\",body:\"Перезапустите приложение, чтобы установить обновление.\""
+      ],
+      [
+        "title:\"Application Update\",detail:\"A new version has been downloaded. Restart the application to apply the updates.\",restartButtonText:\"Restart\",laterButtonText:\"Later\"",
+        "title:\"Обновление приложения\",detail:\"Новая версия загружена. Перезапустите приложение, чтобы применить обновление.\",restartButtonText:\"Перезапустить\",laterButtonText:\"Позже\""
+      ],
+      [
+        "Mu({onNotifyUser:_y})",
+        "void 0"
+      ],
+      [
+        "details:\"Chatting with others on AviaClient\",state:\"stoat.chat\",largeImageKey:\"qr\",largeImageText:\"Join Stoat!\",buttons:[{label:\"Join Stoat\",url:\"https://stoat.chat/\"}]",
+        "details:\"Общение в AviaClient\",state:\"Stoat\",largeImageKey:\"qr\",largeImageText:\"Заходи в Stoat!\",buttons:[{label:\"Открыть сервер\",url:\"https://mystoat53382472.duckdns.org/\"}]"
+      ]
+    ],
+    ".vite/build/about.html": [
+      ["<html lang=\"en\">", "<html lang=\"ru\">"],
+      ["<title>About Aviaclient</title>", "<title>Об AviaClient</title>"],
+      ["<h1>Aviaclient</h1>", "<h1>AviaClient</h1>"],
+      [
+        "A custom desktop client with enhancements and additional features.",
+        "Настольный клиент с улучшениями и дополнительными возможностями."
+      ],
+      [">Based on Stoat<", ">На базе Stoat<"],
+      [
+        "<div class=\"section-label\">Links</div>",
+        "<div class=\"section-label\">Ссылки</div>"
+      ],
+      [
+        "<div class=\"item-title\">Source code</div>",
+        "<div class=\"item-title\">Исходный код</div>"
+      ],
+      [
+        "<div class=\"item-title\">Issues</div>",
+        "<div class=\"item-title\">Ошибки</div>"
+      ],
+      [
+        "<div class=\"item-sub\">Report bugs or request features</div>",
+        "<div class=\"item-sub\">Сообщить об ошибке или предложить идею</div>"
+      ],
+      [
+        "<div class=\"item-title\">Dev branch</div>",
+        "<div class=\"item-title\">Ветка разработки</div>"
+      ],
+      [
+        "<div class=\"item-sub\">Latest development changes</div>",
+        "<div class=\"item-sub\">Последние изменения</div>"
+      ],
+      [
+        "<div class=\"section-label\">License</div>",
+        "<div class=\"section-label\">Лицензия</div>"
+      ],
+      ["Licensed under the", "Распространяется по лицензии"],
+      [
+        ". You are free to use, modify, and distribute this software under",
+        ". Вы можете свободно использовать, изменять и распространять это ПО на тех же условиях."
+      ],
+      ["\r\n              the same license.", ""],
+      [
+        "<div class=\"section-label\">Open source</div>",
+        "<div class=\"section-label\">Открытый исходный код</div>"
+      ],
+      [
+        "<div class=\"item-sub\">Desktop runtime framework</div>",
+        "<div class=\"item-sub\">Среда выполнения приложений</div>"
+      ],
+      [
+        "<div class=\"item-sub\">Packaging and distribution</div>",
+        "<div class=\"item-sub\">Сборка и распространение</div>"
+      ],
+      [
+        "<div class=\"item-sub\">Discord Rich Presence integration</div>",
+        "<div class=\"item-sub\">Интеграция Discord Rich Presence</div>"
+      ],
+      [
+        "<span class=\"item-badge\">runtime</span>",
+        "<span class=\"item-badge\">среда</span>"
+      ],
+      [
+        "<span class=\"item-badge\">packaging</span>",
+        "<span class=\"item-badge\">сборка</span>"
+      ],
+      [
+        "https://github.com/AvaLilac/for-desktop",
+        "https://github.com/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft"
+      ]
+    ]
+  }
+}

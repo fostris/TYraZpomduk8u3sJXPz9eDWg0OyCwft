@@ -86,22 +86,45 @@ jobs:
           # regenerated in the runner instead of failing on --frozen-lockfile.
           pnpm install --no-frozen-lockfile
 
+      - name: Resolve the release version
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag }}"
+          if (-not $tag -and $env:GITHUB_REF -like 'refs/tags/*') { $tag = $env:GITHUB_REF_NAME }
+          if (-not $tag) { $tag = "dev-$($env:SOURCE_COMMIT.Substring(0, 7))" }
+          "CLIENT_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "CLIENT_VERSION=$($tag -replace '^v', '')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "client version: $tag"
+
+      - name: Stamp the app version
+        shell: pwsh
+        run: |
+          # preload.js reports package.json's aviaVersion to the renderer, and
+          # the settings page shows it, so it has to match the release tag.
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('src/package.json','utf8'));p.aviaVersion=process.env.CLIENT_VERSION;fs.writeFileSync('src/package.json',JSON.stringify(p,null,2)+'\n')"
+          node -e "console.log('aviaVersion', JSON.parse(fs.readFileSync('src/package.json','utf8')).aviaVersion)"
+
       - name: Package the app
         working-directory: src
         run: pnpm package
+
+      - name: Localise the packaged client
+        shell: pwsh
+        run: |
+          # Rewrites the UI strings inside resources/app.asar, installs the
+          # Russian What's New feed and disables the asar integrity fuse, which
+          # a repacked archive needs to start at all.
+          node config/scripts/patch-client.mjs --app src/out/AviaClient-win32-x64
 
       - name: Stamp the client version
         shell: pwsh
         run: |
           # client-version.txt is what the launcher's update.ps1 compares with
           # the latest release tag, so it has to travel inside the zip.
-          $tag = "${{ inputs.tag }}"
-          if (-not $tag -and $env:GITHUB_REF -like 'refs/tags/*') { $tag = $env:GITHUB_REF_NAME }
-          if (-not $tag) { $tag = "dev-$($env:SOURCE_COMMIT.Substring(0, 7))" }
+          if (-not $env:CLIENT_TAG) { throw "CLIENT_TAG is not set" }
           Set-Content -LiteralPath "src/out/AviaClient-win32-x64/client-version.txt" `
-            -Value $tag -Encoding ascii
-          "CLIENT_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          Write-Host "client version: $tag"
+            -Value $env:CLIENT_TAG -Encoding ascii
+          Write-Host "client version: $env:CLIENT_TAG"
 
       - name: Pack the Windows build
         shell: pwsh

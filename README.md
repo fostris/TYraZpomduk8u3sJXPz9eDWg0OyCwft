@@ -116,10 +116,10 @@ powershell -ExecutionPolicy Bypass -File launcher\update.ps1 -ExePath "D:\AviaCl
 
 - вручную: **Actions → Build AviaClient → Run workflow**, можно указать `ref`
   (ветку/тег/коммит апстрима) и `tag` (имя релиза; пусто — только артефакты);
-- тегом: `git tag v1.8.5 && git push origin v1.8.5` — соберёт и опубликует
+- тегом: `git tag v1.8.6 && git push origin v1.8.6` — соберёт и опубликует
   релиз с этим тегом.
 
-Готовый релиз: [v1.8.5](https://github.com/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft/releases/tag/v1.8.5)
+Готовый релиз: [v1.8.6](https://github.com/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft/releases/tag/v1.8.6)
 — собран из `AvaLilac/for-desktop@796984a`.
 
 Что делает job:
@@ -129,11 +129,14 @@ powershell -ExecutionPolicy Bypass -File launcher\update.ps1 -ExePath "D:\AviaCl
    Vite он `external`), а его сабмодуль объявлен по SSH;
 3. ставит Node 26 + pnpm 11.17 и зависимости (`--no-frozen-lockfile`: лок-файл
    апстрима не совпадает с его `package.json`);
-4. собирает `pnpm package` (Electron Forge), пишет в сборку
-   `client-version.txt` с тегом релиза и пакует
+4. подставляет тег релиза в `aviaVersion` (`src/package.json`), собирает
+   `pnpm package` (Electron Forge) и локализует готовый клиент
+   (`scripts/patch-client.mjs` — русские строки в `app.asar`, русский список
+   «Что нового», отключение фьюза проверки целостности asar);
+5. пишет в сборку `client-version.txt` с тегом релиза и пакует
    `AviaClient-win32-x64.zip` (7-Zip) + `aviaclient-config.zip` (`git archive`,
    только отслеживаемые файлы, без `.git`);
-5. считает SHA-256 архива в `AviaClient-win32-x64.zip.sha256` и по тегу
+6. считает SHA-256 архива в `AviaClient-win32-x64.zip.sha256` и по тегу
    публикует GitHub Release с тремя файлами и ссылкой на исходники.
 
 Мелочи, на которые не надо реагировать при следующей сборке:
@@ -149,6 +152,39 @@ powershell -ExecutionPolicy Bypass -File launcher\update.ps1 -ExePath "D:\AviaCl
 меняется, поэтому для воспроизводимости указывайте в `ref` коммит — он
 попадает в описание релиза. Исходники и наш репозиторий под AGPL-3.0 — при
 раздаче билда ссылка на исходники обязательна, она уже есть в описании релиза.
+
+## Локализация клиента
+
+Интерфейс AviaClient переводится не в рантайме, а при сборке:
+`scripts/patch-client.mjs` переписывает строки прямо в `resources/app.asar`.
+
+- `scripts/l10n-ru.json` — карта замен «точная строка → русская строка» по
+  файлам `.vite/build/*.js` и `about.html`. Каждая замена обязана найтись в
+  исходном архиве, иначе сборка падает: так апстрим не сможет молча
+  переименовать пункт и оставить английский текст.
+- Скрипт устанавливает русский `whatsnewbackend.json` (лента «Что нового»),
+  переводит меню в трее, диалоги обновления, проверку обновлений,
+  переключение аккаунтов, страницу «О программе», настройки Avia и блокирует
+  принудительный английский в настройках.
+- Заодно чинятся адреса под наш сервер: вход по токену, переключение аккаунтов
+  и проверка обновлений смотрят на `location.origin` и релизы этого
+  репозитория, а не на `stoat.chat` и апстрим.
+- Пересобранный `app.asar` требует отключённого фьюза
+  `EnableEmbeddedAsarIntegrityValidation` в `aviaclient-desktop.exe` — скрипт
+  делает это сам, иначе клиент не запускается с изменённым архивом.
+- Повторный запуск идемпотентен: внутри архива лежит маркер
+  `.vite/build/l10n-ru.json` с хешем карты.
+
+Проверить/применить к уже распакованному клиенту:
+
+```
+node scripts/patch-client.mjs --app D:\AviaClient\AviaClient-win32-x64
+node scripts/patch-client.mjs --app D:\AviaClient\AviaClient-win32-x64 --check
+```
+
+Карта привязана к сборке апстрима (сейчас `796984a`). При обновлении исходников
+сначала прогоните скрипт и поправьте несовпавшие строки — сборка специально
+падает, а не выпускает полупереведённый клиент.
 
 ## Плагины
 
