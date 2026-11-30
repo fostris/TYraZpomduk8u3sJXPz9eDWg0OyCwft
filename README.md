@@ -91,6 +91,9 @@ powershell -ExecutionPolicy Bypass -File scripts\apply.ps1
 - тегом: `git tag v1.8.4 && git push origin v1.8.4` — соберёт и опубликует
   релиз с этим тегом.
 
+Готовый релиз: [v1.8.4](https://github.com/fostris/TYraZpomduk8u3sJXPz9eDWg0OyCwft/releases/tag/v1.8.4)
+— собран из `AvaLilac/for-desktop@796984a` за ~2 минуты.
+
 Что делает job:
 
 1. клонирует форк по указанному `ref` и подтягивает сабмодуль `assets` (иконки);
@@ -99,13 +102,23 @@ powershell -ExecutionPolicy Bypass -File scripts\apply.ps1
 3. ставит Node 26 + pnpm 11.17 и зависимости (`--no-frozen-lockfile`: лок-файл
    апстрима не совпадает с его `package.json`);
 4. собирает `pnpm package` (Electron Forge) и пакует
-   `AviaClient-win32-x64.zip` + `aviaclient-config.zip`;
+   `AviaClient-win32-x64.zip` (7-Zip) + `aviaclient-config.zip` (`git archive`,
+   только отслеживаемые файлы, без `.git`);
 5. по тегу публикует GitHub Release с обоими архивами и ссылкой на исходники.
 
+Мелочи, на которые не надо реагировать при следующей сборке:
+
+- `register-scheme` не собирается: node-gyp на раннере не распознаёт Visual
+  Studio 2026. Пакет — необязательная зависимость `discord-rpc`, pnpm это
+  переживает, сборка и клиент работают.
+- GitHub пишет, что Node 20 в `actions/*@v4` устарел: это внутренний раннер
+  экшенов, к нашей сборке отношения не имеет.
+
 Ограничения: сборка без подписи (Windows может показать SmartScreen), только
-`win32-x64`; macOS/Linux-артефакты не собираются. Исходники и наш репозиторий
-под AGPL-3.0 — при раздаче билда ссылка на исходники обязательна, она уже есть
-в описании релиза.
+`win32-x64`; macOS/Linux-артефакты не собираются. Ветка `main` апстрима
+меняется, поэтому для воспроизводимости указывайте в `ref` коммит — он
+попадает в описание релиза. Исходники и наш репозиторий под AGPL-3.0 — при
+раздаче билда ссылка на исходники обязательна, она уже есть в описании релиза.
 
 ## Плагины
 
